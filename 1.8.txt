@@ -1,0 +1,12 @@
+with open('example_text.txt', 'w+', encoding='utf-8') as f:
+    f.write("Перший рядок\nДругий рядок\n")
+    f.seek(0)
+    print("Текст файлу:")
+    print(f.read())
+data = bytes([104, 101, 108, 108, 111]) # 'hello' у байтах
+with open('example_bin.dat', 'wb') as f_bin:
+    f_bin.write(data)
+with open('example_bin.dat', 'rb') as f_bin:
+    f_bin.seek(2)  # Перехід до 3-го байту
+    byte = f_bin.read(1)
+    print(f"Байт на позиції 2: {byte}")

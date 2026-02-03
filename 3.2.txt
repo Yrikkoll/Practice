@@ -1,0 +1,29 @@
+import requests
+BASE_URL = "https://jsonplaceholder.typicode.com/users"
+
+GET
+response = requests.get(BASE_URL)
+print("GET /users:", response.status_code)
+print(response.json())
+GET
+response = requests.get(f"{BASE_URL}/1")
+print("GET /users/1:", response.status_code)
+print(response.json())
+POST
+new_user = {
+    "name": "Anna",
+    "username": "anna123",
+    "email": "anna@example.com"
+}
+response = requests.post(BASE_URL, json=new_user)
+print("POST /users:", response.status_code)
+print(response.json())
+PUT
+update_user = {"name": "Anna Updated"}
+response = requests.put(f"{BASE_URL}/1", json=update_user)
+print("PUT /users/1:", response.status_code)
+print(response.json())
+
+DELETE
+response = requests.delete(f"{BASE_URL}/1")
+print("DELETE /users/1:", response.status_code)

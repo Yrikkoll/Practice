@@ -1,0 +1,36 @@
+def add(a, b=0):
+    return a + b
+print(add(3, 4))
+print(add(5))
+def add_item(lst):
+    lst.append(1)
+numbers = []
+add_item(numbers)
+print(numbers)
+def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))
+class Counter:
+    def __init__(self):
+        self.count = 0
+    def __call__(self):
+        self.count += 1
+        return self.count
+c = Counter()
+print(c())
+print(c())
+def my_decorator(func):
+    def wrapper():
+        print("До виклику")
+        func()
+        print("Після виклику")
+    return wrapper
+
+@my_decorator
+def hello():
+    print("Привіт")
+
+hello()

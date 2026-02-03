@@ -1,0 +1,43 @@
+student = {
+    "name": "Марина",
+    "age": 20,
+    "grades": [90, 85, 88]
+}
+print(student["name"])
+print(student["grades"][0])
+student["city"] = "Kyiv"
+for key, value in student.items():
+    print(key, "->", value)
+group = {
+    "student1": {"name": "Олег", "age": 21},
+    "student2": {"name": "Анна", "age": 19}
+}
+print(group["student2"]["name"])
+ 	Завдання 8. 
+with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("Hello Python\n")
+    f.write("Second line")
+
+with open("data.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+
+with open("data.txt", "r", encoding="utf-8") as f:
+    f.seek(6)
+    print(f.read())
+
+with open("data.bin", "wb") as f:
+    f.write(b"\x00\x01\x02")
+
+with open("data.bin", "rb") as f:
+    print(f.read())
+
+import pandas as pd
+
+data = {
+    "Name": ["Anna", "Oleh"],
+    "Age": [19, 21]
+}
+
+df = pd.DataFrame(data)
+print(df)
+print(df["Age"].mean())

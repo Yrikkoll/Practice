@@ -1,0 +1,18 @@
+import requests
+GET
+response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
+print("GET status:", response.status_code)
+print("GET response:", response.json())
+POST
+data = {"title": "New Post", "body": "Hello World", "userId": 1}
+response = requests.post("https://jsonplaceholder.typicode.com/posts", json=data)
+print("POST status:", response.status_code)
+print("POST response:", response.json())
+PUT
+update_data = {"id": 1, "title": "Updated Post", "body": "Updated content", "userId": 1}
+response = requests.put("https://jsonplaceholder.typicode.com/posts/1", json=update_data)
+print("PUT status:", response.status_code)
+print("PUT response:", response.json())
+DELETE
+response = requests.delete("https://jsonplaceholder.typicode.com/posts/1")
+print("DELETE status:", response.status_code)

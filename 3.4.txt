@@ -1,0 +1,22 @@
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+from hashlib import sha256
+key = get_random_bytes(16)  # 128-біт ключ
+cipher = AES.new(key, AES.MODE_EAX)
+data = b"Секретне повідомлення"
+ciphertext, tag = cipher.encrypt_and_digest(data)
+decipher = AES.new(key, AES.MODE_EAX, nonce=cipher.nonce)
+plaintext = decipher.decrypt(ciphertext)
+print("AES decrypted:", plaintext)
+hash_value = sha256(data).hexdigest()
+print("SHA-256 hash:", hash_value)
+key_rsa = RSA.generate(2048)
+public_key = key_rsa.publickey()
+message = b"Повідомлення для RSA"
+cipher_rsa = PKCS1_OAEP.new(public_key)
+encrypted = cipher_rsa.encrypt(message)
+decipher_rsa = PKCS1_OAEP.new(key_rsa)
+decrypted = decipher_rsa.decrypt(encrypted)
+print("RSA decrypted:", decrypted)

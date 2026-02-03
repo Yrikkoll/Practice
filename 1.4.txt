@@ -1,0 +1,16 @@
+count = 0
+for i in range(5):
+    count += 1
+print("Кількість:", count)
+total = 0
+for i in range(1, 6):
+    total += i
+print("Сума:", total)
+n = 0
+while n < 5:
+    n += 1
+    if n == 3:
+        continue
+    if n == 5:
+        break
+    print("n =", n)

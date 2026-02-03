@@ -1,0 +1,18 @@
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name          # Назва
+        self.price = price        # Ціна
+        self.quantity = quantity  # Кількість на складі
+
+    def get_total_value(self):
+        return self.price * self.quantity
+
+    def apply_discount(self, percent):
+        self.price -= self.price * (percent / 100)
+        print(f"Ціну на {self.name} знижено до {self.price}")
+
+laptop = Product("Ноутбук", 30000, 5)
+phone = Product("Смартфон", 15000, 10)
+
+print(f"Загальна вартість ноутбуків: {laptop.get_total_value()} грн")
+phone.apply_discount(10)

@@ -1,0 +1,12 @@
+text = "Python"
+print(text[0])
+print(text[1:4])
+print(len(text))
+print(text.upper())
+numbers = [1, 2, 3, 4, 5]
+print(numbers[0])
+print(numbers[1:4])
+for char in text:
+    print(char)
+for num in numbers:
+    print(num)

@@ -1,0 +1,17 @@
+ class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner            
+        self.__balance = balance      
+    def get_balance(self):
+        return f"Ваш баланс: {self.__balance} грн"
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"Поповнено на {amount}")
+        else:
+            print("Помилка: сума має бути додатною")
+
+account = BankAccount("Олексій", 1000)
+
+print(account.get_balance())   
+account.deposit(500)          

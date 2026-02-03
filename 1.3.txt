@@ -1,0 +1,14 @@
+age = int(input("Вік: "))
+has_ticket = input("Є квиток? (так/ні): ")
+
+if age >= 18 and has_ticket == "так":
+    print("Вхід дозволено")
+
+elif age >= 18 and has_ticket != "так":
+    print("Потрібен квиток")
+
+else:
+    if age < 18:
+        print("Вхід заборонено")
+    else:
+        print("Невірні дані")     

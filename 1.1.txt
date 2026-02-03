@@ -1,0 +1,9 @@
+a = 5
+b = 2.5
+print(a + b)
+text = "Python"
+print(text)
+name = input("Ім'я: ")
+age = int(input("Вік: "))
+print("Привіт,", name)
+print("Через 5 років тобі буде", age + 5)

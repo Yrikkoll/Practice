@@ -1,0 +1,14 @@
+from abc import ABC, abstractmethod
+class PaymentMethod(ABC):
+    @abstractmethod
+    def process_payment(self, amount):
+        pass  
+class CreditCard(PaymentMethod):
+    def process_payment(self, amount):
+        print(f"Списано {amount} грн з кредитної картки через банківський шлюз.")
+class Crypto(PaymentMethod):
+    def process_payment(self, amount):
+        print(f"Переказано {amount} грн у формі криптовалюти через блокчейн.")
+payments = [CreditCard(), Crypto()]
+for p in payments:
+    p.process_payment(100)

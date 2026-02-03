@@ -1,0 +1,7 @@
+text = "python"
+print(text.upper())  # Виклик вбудованого методу .upper()
+numbers = [3, 1, 4]
+numbers.append(2)    # Об'єкт змінюється на місці (mutable)
+print(sorted(numbers)) # Вбудована функція, що працює з об'єктом
+for index, value in enumerate(range(10, 13)):
+    print(f"Індекс {index}, Значення {value}")

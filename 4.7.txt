@@ -1,0 +1,14 @@
+class Circle:
+    def draw(self):
+        print("Малюємо коло ◯")
+class Square:
+    def draw(self):
+        print("Малюємо квадрат □")
+class Triangle:
+    def draw(self):
+        print("Малюємо трикутник △")
+def render_shape(shape):
+    shape.draw()  # Тут працює пізнє зв'язування
+shapes = [Circle(), Square(), Triangle()]
+for s in shapes:
+    render_shape(s)

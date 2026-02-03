@@ -1,0 +1,14 @@
+age = 20
+height = 1.75
+name = "Марина"
+next_year_age = age + 1
+double_height = height * 2
+print(next_year_age)
+print(double_height)
+info = "Ім'я: " + name + ", вік: " + str(age)
+print(info)
+x = "10"
+y = int(x)
+z = float(y)
+print(y + 5)
+print(str(z) + " метрів")
